@@ -168,10 +168,29 @@ ANTHROPIC_BASE_URL=https://your-api-endpoint.com
 ANTHROPIC_AUTH_TOKEN=your-token-here
 ```
 
+例如，如果你希望通过 Vercel 上的代理直接使用 OpenAI，可以：
+
+1. 在本项目中使用 `openai-vercel-proxy` 子目录部署一个 Vercel 函数（将 Anthropic 风格的 `/v1/messages` 请求转发到 OpenAI）。
+2. 在 Vercel 项目中配置：
+   - `OPENAI_API_KEY`：你的 OpenAI 密钥
+   - `ANTHROPIC_AUTH_TOKEN`：与你在 NanoClaw `.env` 中使用的值一致
+3. 在 NanoClaw 根目录 `.env` 中设置：
+
+```bash
+ANTHROPIC_BASE_URL=https://your-vercel-domain.vercel.app/api/anthropic
+ANTHROPIC_AUTH_TOKEN=the-same-token-as-on-vercel
+```
+
+NanoClaw 会自动在 `ANTHROPIC_BASE_URL` 之后追加 `/v1/messages`，最终请求路径为：
+
+```text
+https://your-vercel-domain.vercel.app/api/anthropic/v1/messages
+```
+
 这使您能够使用：
 - 通过 [Ollama](https://ollama.ai) 配合 API 代理运行的本地模型
 - 托管在 [Together AI](https://together.ai)、[Fireworks](https://fireworks.ai) 等平台上的开源模型
-- 兼容 Anthropic API 格式的自定义模型部署
+- 兼容 Anthropic API 格式的自定义模型部署（包括通过 Vercel/OpenAI 代理）
 
 注意：为获得最佳兼容性，模型需支持 Anthropic API 格式。
 
